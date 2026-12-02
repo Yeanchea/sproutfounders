@@ -1,0 +1,594 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public founder or mentor profile without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "xp": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "xp", "visibility", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-isolated PII record containing account email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "StartupProject": {
+      "title": "StartupProject",
+      "description": "A student-founded startup showcased in the community gallery.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "founderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "founderAgeGroup": {
+          "type": "string",
+          "enum": ["Ages 8-10", "Ages 11-13", "Ages 14-17"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Eco & Sustainability", "Hardware & Tech", "Food & Crafts", "Community & EdTech"]
+        },
+        "stage": {
+          "type": "string",
+          "enum": ["Idea Spark", "Prototype", "First Customers", "Pitch Ready"]
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "cheersCount": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "founderName",
+        "founderAgeGroup",
+        "title",
+        "tagline",
+        "description",
+        "category",
+        "stage",
+        "cheersCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FounderProgress": {
+      "title": "FounderProgress",
+      "description": "Synchronized milestone progress, XP, and earned badges per young founder.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "completedMilestoneIds": {
+          "type": "array"
+        },
+        "earnedBadgeIds": {
+          "type": "array"
+        },
+        "completedLessonIds": {
+          "type": "array"
+        },
+        "xp": {
+          "type": "number"
+        },
+        "activeGoalNote": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "completedMilestoneIds", "earnedBadgeIds", "xp", "createdAt", "updatedAt"]
+    },
+    "ForumPost": {
+      "title": "ForumPost",
+      "description": "Mentorship forum thread posted by a young founder or mentor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1500
+        },
+        "topic": {
+          "type": "string",
+          "enum": ["Pricing & Money", "Building Prototypes", "Pitching", "Marketing & Customers"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "answered"]
+        },
+        "repliesCount": {
+          "type": "number"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "authorRole",
+        "title",
+        "body",
+        "topic",
+        "status",
+        "repliesCount",
+        "visibility",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ForumReply": {
+      "title": "ForumReply",
+      "description": "Reply inside a mentorship forum thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "postId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "authorRole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "authorRole", "body", "createdAt"]
+    },
+    "MentorThread": {
+      "title": "MentorThread",
+      "description": "Private 1-on-1 messaging thread between a student founder and a verified mentor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "mentorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "mentorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "startupTitle": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "studentId",
+        "studentName",
+        "mentorId",
+        "mentorName",
+        "startupTitle",
+        "lastMessage",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MentorMessage": {
+      "title": "MentorMessage",
+      "description": "Message inside a private mentor thread.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "threadId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "threadId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    },
+    "AccountChat": {
+      "title": "AccountChat",
+      "description": "Live real-time chat room connecting two signed-in founder or mentor accounts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantAId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantAName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "participantARole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "participantBId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "participantBName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "participantBRole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "lastSenderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "archived"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "participantAId",
+        "participantAName",
+        "participantARole",
+        "participantBId",
+        "participantBName",
+        "participantBRole",
+        "topic",
+        "lastMessage",
+        "lastSenderId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AccountChatMessage": {
+      "title": "AccountChatMessage",
+      "description": "Real-time message inside an account-to-account live chat.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chatId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["student", "mentor"]
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "chatId", "senderId", "senderName", "senderRole", "body", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Public founder profiles without PII."
+    },
+    "/users_private/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only PII record containing email."
+    },
+    "/startups/{startupId}": {
+      "schema": { "$ref": "#/entities/StartupProject" },
+      "description": "Public student startup showcase entries."
+    },
+    "/founder_progress/{userId}": {
+      "schema": { "$ref": "#/entities/FounderProgress" },
+      "description": "Synced founder milestone progress, XP, and badges."
+    },
+    "/forum_posts/{postId}": {
+      "schema": { "$ref": "#/entities/ForumPost" },
+      "description": "Public mentorship forum posts."
+    },
+    "/forum_posts/{postId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/ForumReply" },
+      "description": "Replies under a mentorship forum post."
+    },
+    "/mentor_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/MentorThread" },
+      "description": "Private 1-on-1 threads between a student founder and verified mentor."
+    },
+    "/mentor_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/MentorMessage" },
+      "description": "Messages inside a private mentor thread."
+    },
+    "/account_chats/{chatId}": {
+      "schema": { "$ref": "#/entities/AccountChat" },
+      "description": "Live account-to-account chat rooms between signed-in users."
+    },
+    "/account_chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/AccountChatMessage" },
+      "description": "Messages inside a live account-to-account chat room."
+    }
+  }
+}

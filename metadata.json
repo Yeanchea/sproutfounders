@@ -1,0 +1,6 @@
+{
+  "name": "SproutFounders",
+  "description": "Kids' entrepreneurship studio featuring project templates, an offline resource library, startup showcase, mentorship forum, founder progress tracker, and verified mentor messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
