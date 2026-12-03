@@ -9,7 +9,7 @@ import type {
 } from '../types';
 
 export const HERO_WORKSHOP_IMAGE =
-  '/src/assets/images/hero_young_founders_1796168132298.jpg';
+  './src/assets/images/hero_young_founders_1796168132298.jpg';
 
 export const SEEDED_STARTUPS: StartupProject[] = [
   {
@@ -23,7 +23,7 @@ export const SEEDED_STARTUPS: StartupProject[] = [
       'Kids always forget snacks at after-school sports practice. HydroPod combines a 14oz insulated bottle with a dishwasher-safe screw-on snack pod so hydration and fuel stay together in one hand.',
     category: 'Eco & Sustainability',
     stage: 'First Customers',
-    imageUrl: '/src/assets/images/startup_eco_bottle_1796168132477.jpg',
+    imageUrl: './src/assets/images/startup_eco_bottle_1796168132477.jpg',
     cheersCount: 48,
     visibility: 'public',
     createdAt: '2026-10-14T16:00:00Z',
@@ -41,7 +41,7 @@ export const SEEDED_STARTUPS: StartupProject[] = [
       'Built for outdoor science camps and long bus rides, SunPack stitches a durable 6W flexible solar panel onto the front organizer sleeve to top up tablets and microcontrollers during recess.',
     category: 'Hardware & Tech',
     stage: 'Prototype',
-    imageUrl: '/src/assets/images/startup_solar_backpack_1796168132751.jpg',
+    imageUrl: './src/assets/images/startup_solar_backpack_1796168132751.jpg',
     cheersCount: 62,
     visibility: 'public',
     createdAt: '2026-10-20T14:30:00Z',
@@ -59,7 +59,7 @@ export const SEEDED_STARTUPS: StartupProject[] = [
       'Started at a Saturday neighborhood stand to raise funds for our local animal shelter. Every box includes baked paw-print biscuits, transparent ingredient cards, and compostable twine packaging.',
     category: 'Food & Crafts',
     stage: 'Pitch Ready',
-    imageUrl: '/src/assets/images/startup_pet_treats_1796168132740.jpg',
+    imageUrl: './src/assets/images/startup_pet_treats_1796168132740.jpg',
     cheersCount: 81,
     visibility: 'public',
     createdAt: '2026-09-28T11:00:00Z',
@@ -426,7 +426,7 @@ export const VERIFIED_MENTORS: VerifiedMentor[] = [
     organization: 'Civic Maker Lab',
     bio: 'Industrial designer helping kids turn cardboard mockups into safe, usable physical products.',
     availability: 'Replies within 24 hrs',
-    avatarUrl: '/src/assets/images/mentor_portrait_elena_1796168133911.jpg',
+    avatarUrl: './src/assets/images/mentor_portrait_elena_1796168133911.jpg',
     initials: 'EV',
     accentColor: '#2563EB',
   },

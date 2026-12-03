@@ -45,7 +45,9 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 }) => {
   const [failed, setFailed] = useState(false);
 
-  if (!src || failed) {
+  const resolvedSrc = src?.startsWith('/src/assets/') ? `.${src}` : src;
+
+  if (!resolvedSrc || failed) {
     const theme = CATEGORY_STYLES[category];
     return (
       <div
@@ -65,7 +67,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
